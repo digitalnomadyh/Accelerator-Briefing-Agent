@@ -134,26 +134,26 @@ with st.sidebar:
 
     # ── API Key ──
     st.markdown("### 🔑 API Key")
-    if os.getenv("GROQ_API_KEY"):
-        st.success("✅ API key loaded")
-        if st.button("Test Connection", use_container_width=True):
+    api_key_input = st.text_input(
+        "Groq API Key",
+        type="password",
+        placeholder="gsk_...",
+        value=os.getenv("GROQ_API_KEY", ""),
+        help="Free key at console.groq.com",
+    )
+    if api_key_input:
+        os.environ["GROQ_API_KEY"] = api_key_input
+    st.caption("Get a free key at [console.groq.com](https://console.groq.com)")
+    if st.button("Test Connection", use_container_width=True):
+        if not os.getenv("GROQ_API_KEY"):
+            st.error("❌ Enter your API key above first.")
+        else:
             with st.spinner("Checking..."):
                 ok, msg = check_api_connection()
             if ok:
-                st.success(f"{msg}")
+                st.success(f"✅ {msg}")
             else:
                 st.error(f"❌ {msg}")
-    else:
-        api_key_input = st.text_input(
-            "Groq API Key",
-            type="password",
-            placeholder="gsk_...",
-            help="Free key at console.groq.com",
-        )
-        if api_key_input:
-            os.environ["GROQ_API_KEY"] = api_key_input
-            st.rerun()
-        st.caption("No key found in .env — enter above or add GROQ_API_KEY to your .env file.")
 
     st.divider()
 
