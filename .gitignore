@@ -1,0 +1,20 @@
+# Environment — never commit your API key!
+.env
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# GIF recording artefacts (large files)
+gif_frames/
+demo.gif
+*.gif
+
+# Memory bank (user-specific data)
+memory/updates.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
